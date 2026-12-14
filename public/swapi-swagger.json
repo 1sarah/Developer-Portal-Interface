@@ -1,0 +1,1920 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SWAPI \u2013 The Star Wars API",
+    "version": "1.0.0",
+    "description": "Community-written Swagger 2.0 description of swapi.py4e.com. All endpoints are public, read-only GET requests; no authentication is needed."
+  },
+  "host": "swapi.py4e.com",
+  "basePath": "/api",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/people/": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "List people",
+        "description": "Returns a paginated list of people (10 per page). Use `search` to filter by name.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PersonList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Create person",
+        "description": "Creates a new person. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Person to save",
+            "schema": {
+              "$ref": "#/definitions/PersonInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/people/{id}/": {
+      "get": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Get one person",
+        "description": "Returns a single person by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Person ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "People"
+        ],
+        "summary": "Update person",
+        "description": "Replaces an existing person. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Person ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Person to save",
+            "schema": {
+              "$ref": "#/definitions/PersonInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/planets/": {
+      "get": {
+        "tags": [
+          "Planets"
+        ],
+        "summary": "List planets",
+        "description": "Returns a paginated list of planets (10 per page). Use `search` to filter by name.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PlanetList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planets"
+        ],
+        "summary": "Create planet",
+        "description": "Creates a new planet. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Planet to save",
+            "schema": {
+              "$ref": "#/definitions/PlanetInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Planet"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/planets/{id}/": {
+      "get": {
+        "tags": [
+          "Planets"
+        ],
+        "summary": "Get one planet",
+        "description": "Returns a single planet by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Planet ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Planet"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Planets"
+        ],
+        "summary": "Update planet",
+        "description": "Replaces an existing planet. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Planet ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Planet to save",
+            "schema": {
+              "$ref": "#/definitions/PlanetInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Planet"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/films/": {
+      "get": {
+        "tags": [
+          "Films"
+        ],
+        "summary": "List films",
+        "description": "Returns a paginated list of films (10 per page). Use `search` to filter by name or title.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/FilmList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Films"
+        ],
+        "summary": "Create film",
+        "description": "Creates a new film. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Film to save",
+            "schema": {
+              "$ref": "#/definitions/FilmInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Film"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/films/{id}/": {
+      "get": {
+        "tags": [
+          "Films"
+        ],
+        "summary": "Get one film",
+        "description": "Returns a single film by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Film ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Film"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Films"
+        ],
+        "summary": "Update film",
+        "description": "Replaces an existing film. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Film ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Film to save",
+            "schema": {
+              "$ref": "#/definitions/FilmInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Film"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/species/": {
+      "get": {
+        "tags": [
+          "Species"
+        ],
+        "summary": "List species",
+        "description": "Returns a paginated list of species (10 per page). Use `search` to filter by name.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/SpeciesList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Species"
+        ],
+        "summary": "Create species",
+        "description": "Creates a new species. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Species to save",
+            "schema": {
+              "$ref": "#/definitions/SpeciesInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Species"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/species/{id}/": {
+      "get": {
+        "tags": [
+          "Species"
+        ],
+        "summary": "Get one species",
+        "description": "Returns a single species by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Species ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Species"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Species"
+        ],
+        "summary": "Update species",
+        "description": "Replaces an existing species. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Species ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Species to save",
+            "schema": {
+              "$ref": "#/definitions/SpeciesInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Species"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/vehicles/": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "List vehicles",
+        "description": "Returns a paginated list of vehicles (10 per page). Use `search` to filter by name.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/VehicleList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Create vehicle",
+        "description": "Creates a new vehicle. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Vehicle to save",
+            "schema": {
+              "$ref": "#/definitions/VehicleInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Vehicle"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/vehicles/{id}/": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Get one vehicle",
+        "description": "Returns a single vehicle by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Vehicle ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Vehicle"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Update vehicle",
+        "description": "Replaces an existing vehicle. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Vehicle ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Vehicle to save",
+            "schema": {
+              "$ref": "#/definitions/VehicleInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Vehicle"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/starships/": {
+      "get": {
+        "tags": [
+          "Starships"
+        ],
+        "summary": "List starships",
+        "description": "Returns a paginated list of starships (10 per page). Use `search` to filter by name.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Case-insensitive partial match"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page number, starting at 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/StarshipList"
+            }
+          },
+          "404": {
+            "description": "Page not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Starships"
+        ],
+        "summary": "Create starship",
+        "description": "Creates a new starship. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Starship to save",
+            "schema": {
+              "$ref": "#/definitions/StarshipInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "schema": {
+              "$ref": "#/definitions/Starship"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
+    "/starships/{id}/": {
+      "get": {
+        "tags": [
+          "Starships"
+        ],
+        "summary": "Get one starship",
+        "description": "Returns a single starship by its numeric ID.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Starship ID, e.g. 1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Starship"
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Starships"
+        ],
+        "summary": "Update starship",
+        "description": "Replaces an existing starship. SWAPI is read-only, so the portal simulates this call and returns a sample response.",
+        "x-simulated": true,
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "integer",
+            "required": true,
+            "description": "Starship ID, e.g. 1"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Starship to save",
+            "schema": {
+              "$ref": "#/definitions/StarshipInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "schema": {
+              "$ref": "#/definitions/Starship"
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "API root",
+        "description": "Lists the URL of every resource collection.",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "people": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/people/"
+                },
+                "planets": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/planets/"
+                },
+                "films": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/films/"
+                },
+                "species": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/species/"
+                },
+                "vehicles": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/vehicles/"
+                },
+                "starships": {
+                  "type": "string",
+                  "example": "https://swapi.py4e.com/api/starships/"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Person": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Luke Skywalker"
+        },
+        "height": {
+          "type": "string",
+          "example": "172"
+        },
+        "mass": {
+          "type": "string",
+          "example": "77"
+        },
+        "hair_color": {
+          "type": "string",
+          "example": "blond"
+        },
+        "skin_color": {
+          "type": "string",
+          "example": "fair"
+        },
+        "eye_color": {
+          "type": "string",
+          "example": "blue"
+        },
+        "birth_year": {
+          "type": "string",
+          "example": "19BBY"
+        },
+        "gender": {
+          "type": "string",
+          "example": "male"
+        },
+        "homeworld": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/1/"
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "starships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "2014-12-09T13:50:51.644000Z"
+        },
+        "edited": {
+          "type": "string",
+          "example": "2014-12-20T21:17:56.891000Z"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/people/1/"
+        }
+      }
+    },
+    "PersonList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/people/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Person"
+          }
+        }
+      }
+    },
+    "Planet": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Tatooine"
+        },
+        "rotation_period": {
+          "type": "string",
+          "example": "23"
+        },
+        "orbital_period": {
+          "type": "string",
+          "example": "304"
+        },
+        "diameter": {
+          "type": "string",
+          "example": "10465"
+        },
+        "climate": {
+          "type": "string",
+          "example": "arid"
+        },
+        "gravity": {
+          "type": "string",
+          "example": "1 standard"
+        },
+        "terrain": {
+          "type": "string",
+          "example": "desert"
+        },
+        "surface_water": {
+          "type": "string",
+          "example": "1"
+        },
+        "population": {
+          "type": "string",
+          "example": "200000"
+        },
+        "residents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "string"
+        },
+        "edited": {
+          "type": "string",
+          "example": "string"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/1/"
+        }
+      }
+    },
+    "PlanetList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Planet"
+          }
+        }
+      }
+    },
+    "Film": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "example": "A New Hope"
+        },
+        "episode_id": {
+          "type": "integer",
+          "example": 4
+        },
+        "opening_crawl": {
+          "type": "string",
+          "example": "string"
+        },
+        "director": {
+          "type": "string",
+          "example": "George Lucas"
+        },
+        "producer": {
+          "type": "string",
+          "example": "Gary Kurtz, Rick McCallum"
+        },
+        "release_date": {
+          "type": "string",
+          "example": "1977-05-25"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "planets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "starships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "string"
+        },
+        "edited": {
+          "type": "string",
+          "example": "string"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/films/1/"
+        }
+      }
+    },
+    "FilmList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/films/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Film"
+          }
+        }
+      }
+    },
+    "Species": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Human"
+        },
+        "classification": {
+          "type": "string",
+          "example": "mammal"
+        },
+        "designation": {
+          "type": "string",
+          "example": "sentient"
+        },
+        "average_height": {
+          "type": "string",
+          "example": "180"
+        },
+        "skin_colors": {
+          "type": "string",
+          "example": "caucasian, black"
+        },
+        "hair_colors": {
+          "type": "string",
+          "example": "blonde, brown"
+        },
+        "eye_colors": {
+          "type": "string",
+          "example": "brown, blue"
+        },
+        "average_lifespan": {
+          "type": "string",
+          "example": "120"
+        },
+        "homeworld": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/9/"
+        },
+        "language": {
+          "type": "string",
+          "example": "Galactic Basic"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "string"
+        },
+        "edited": {
+          "type": "string",
+          "example": "string"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/species/1/"
+        }
+      }
+    },
+    "SpeciesList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/species/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Species"
+          }
+        }
+      }
+    },
+    "Vehicle": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Sand Crawler"
+        },
+        "model": {
+          "type": "string",
+          "example": "Digger Crawler"
+        },
+        "manufacturer": {
+          "type": "string",
+          "example": "Corellia Mining Corporation"
+        },
+        "cost_in_credits": {
+          "type": "string",
+          "example": "150000"
+        },
+        "length": {
+          "type": "string",
+          "example": "36.8"
+        },
+        "max_atmosphering_speed": {
+          "type": "string",
+          "example": "30"
+        },
+        "crew": {
+          "type": "string",
+          "example": "46"
+        },
+        "passengers": {
+          "type": "string",
+          "example": "30"
+        },
+        "cargo_capacity": {
+          "type": "string",
+          "example": "50000"
+        },
+        "consumables": {
+          "type": "string",
+          "example": "2 months"
+        },
+        "vehicle_class": {
+          "type": "string",
+          "example": "wheeled"
+        },
+        "pilots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "string"
+        },
+        "edited": {
+          "type": "string",
+          "example": "string"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/vehicles/4/"
+        }
+      }
+    },
+    "VehicleList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/vehicles/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Vehicle"
+          }
+        }
+      }
+    },
+    "Starship": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Death Star"
+        },
+        "model": {
+          "type": "string",
+          "example": "DS-1 Orbital Battle Station"
+        },
+        "manufacturer": {
+          "type": "string",
+          "example": "Imperial Department of Military Research"
+        },
+        "cost_in_credits": {
+          "type": "string",
+          "example": "1000000000000"
+        },
+        "length": {
+          "type": "string",
+          "example": "120000"
+        },
+        "max_atmosphering_speed": {
+          "type": "string",
+          "example": "n/a"
+        },
+        "crew": {
+          "type": "string",
+          "example": "342953"
+        },
+        "passengers": {
+          "type": "string",
+          "example": "843342"
+        },
+        "cargo_capacity": {
+          "type": "string",
+          "example": "1000000000000"
+        },
+        "consumables": {
+          "type": "string",
+          "example": "3 years"
+        },
+        "hyperdrive_rating": {
+          "type": "string",
+          "example": "4.0"
+        },
+        "MGLT": {
+          "type": "string",
+          "example": "10"
+        },
+        "starship_class": {
+          "type": "string",
+          "example": "Deep Space Mobile Battlestation"
+        },
+        "pilots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created": {
+          "type": "string",
+          "example": "string"
+        },
+        "edited": {
+          "type": "string",
+          "example": "string"
+        },
+        "url": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/starships/9/"
+        }
+      }
+    },
+    "StarshipList": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "example": 82
+        },
+        "next": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/starships/?page=2"
+        },
+        "previous": {
+          "type": "string",
+          "example": null
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Starship"
+          }
+        }
+      }
+    },
+    "PersonInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Luke Skywalker"
+        },
+        "height": {
+          "type": "string",
+          "example": "172"
+        },
+        "mass": {
+          "type": "string",
+          "example": "77"
+        },
+        "hair_color": {
+          "type": "string",
+          "example": "blond"
+        },
+        "skin_color": {
+          "type": "string",
+          "example": "fair"
+        },
+        "eye_color": {
+          "type": "string",
+          "example": "blue"
+        },
+        "birth_year": {
+          "type": "string",
+          "example": "19BBY"
+        },
+        "gender": {
+          "type": "string",
+          "example": "male"
+        },
+        "homeworld": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/1/"
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "starships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PlanetInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Tatooine"
+        },
+        "rotation_period": {
+          "type": "string",
+          "example": "23"
+        },
+        "orbital_period": {
+          "type": "string",
+          "example": "304"
+        },
+        "diameter": {
+          "type": "string",
+          "example": "10465"
+        },
+        "climate": {
+          "type": "string",
+          "example": "arid"
+        },
+        "gravity": {
+          "type": "string",
+          "example": "1 standard"
+        },
+        "terrain": {
+          "type": "string",
+          "example": "desert"
+        },
+        "surface_water": {
+          "type": "string",
+          "example": "1"
+        },
+        "population": {
+          "type": "string",
+          "example": "200000"
+        },
+        "residents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "FilmInput": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "example": "A New Hope"
+        },
+        "episode_id": {
+          "type": "integer",
+          "example": 4
+        },
+        "opening_crawl": {
+          "type": "string",
+          "example": "string"
+        },
+        "director": {
+          "type": "string",
+          "example": "George Lucas"
+        },
+        "producer": {
+          "type": "string",
+          "example": "Gary Kurtz, Rick McCallum"
+        },
+        "release_date": {
+          "type": "string",
+          "example": "1977-05-25"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "planets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "starships": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "species": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "SpeciesInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Human"
+        },
+        "classification": {
+          "type": "string",
+          "example": "mammal"
+        },
+        "designation": {
+          "type": "string",
+          "example": "sentient"
+        },
+        "average_height": {
+          "type": "string",
+          "example": "180"
+        },
+        "skin_colors": {
+          "type": "string",
+          "example": "caucasian, black"
+        },
+        "hair_colors": {
+          "type": "string",
+          "example": "blonde, brown"
+        },
+        "eye_colors": {
+          "type": "string",
+          "example": "brown, blue"
+        },
+        "average_lifespan": {
+          "type": "string",
+          "example": "120"
+        },
+        "homeworld": {
+          "type": "string",
+          "example": "https://swapi.py4e.com/api/planets/9/"
+        },
+        "language": {
+          "type": "string",
+          "example": "Galactic Basic"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "VehicleInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Sand Crawler"
+        },
+        "model": {
+          "type": "string",
+          "example": "Digger Crawler"
+        },
+        "manufacturer": {
+          "type": "string",
+          "example": "Corellia Mining Corporation"
+        },
+        "cost_in_credits": {
+          "type": "string",
+          "example": "150000"
+        },
+        "length": {
+          "type": "string",
+          "example": "36.8"
+        },
+        "max_atmosphering_speed": {
+          "type": "string",
+          "example": "30"
+        },
+        "crew": {
+          "type": "string",
+          "example": "46"
+        },
+        "passengers": {
+          "type": "string",
+          "example": "30"
+        },
+        "cargo_capacity": {
+          "type": "string",
+          "example": "50000"
+        },
+        "consumables": {
+          "type": "string",
+          "example": "2 months"
+        },
+        "vehicle_class": {
+          "type": "string",
+          "example": "wheeled"
+        },
+        "pilots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "StarshipInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Death Star"
+        },
+        "model": {
+          "type": "string",
+          "example": "DS-1 Orbital Battle Station"
+        },
+        "manufacturer": {
+          "type": "string",
+          "example": "Imperial Department of Military Research"
+        },
+        "cost_in_credits": {
+          "type": "string",
+          "example": "1000000000000"
+        },
+        "length": {
+          "type": "string",
+          "example": "120000"
+        },
+        "max_atmosphering_speed": {
+          "type": "string",
+          "example": "n/a"
+        },
+        "crew": {
+          "type": "string",
+          "example": "342953"
+        },
+        "passengers": {
+          "type": "string",
+          "example": "843342"
+        },
+        "cargo_capacity": {
+          "type": "string",
+          "example": "1000000000000"
+        },
+        "consumables": {
+          "type": "string",
+          "example": "3 years"
+        },
+        "hyperdrive_rating": {
+          "type": "string",
+          "example": "4.0"
+        },
+        "MGLT": {
+          "type": "string",
+          "example": "10"
+        },
+        "starship_class": {
+          "type": "string",
+          "example": "Deep Space Mobile Battlestation"
+        },
+        "pilots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "films": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

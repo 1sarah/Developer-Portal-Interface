@@ -1,0 +1,87 @@
+@if (config(); as cfg) {
+  <nav class="crumbs">
+    @for (b of cfg.breadcrumbs; track $index) { <span>{{ b.label }}</span> }
+  </nav>
+  <h1>{{ cfg.title }}</h1>
+}
+@if (error()) { <div class="alert">{{ error() }}</div> }
+@if (!error() && !ops().length) { <p class="muted">Loading specification…</p> }
+
+@for (o of ops(); track k(o)) {
+  <section class="op">
+    <header>
+      <span class="method" [class]="o.method">{{ o.method | uppercase }}</span>
+      <code class="path">{{ baseUrl() }}{{ o.path }}</code>
+      <button class="ghost" (click)="copy(baseUrl() + o.path)" title="Copy URL">Copy</button>
+    </header>
+    <p class="summary">{{ o.summary }}</p>
+    @if (o.description) { <p class="muted">{{ o.description }}</p> }
+
+    <div class="grid">
+      <div>
+        <h3>Parameters</h3>
+        @if (o.parameters.length) {
+          <table>
+            <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+              @for (p of o.parameters; track p.name) {
+                <tr>
+                  <td><code>{{ p.name }}</code>@if (p.required) {<span class="req">*</span>}</td>
+                  <td>{{ p.in }}</td><td>{{ p.type || 'object' }}</td><td>{{ p.description }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else { <p class="muted">None</p> }
+
+        @if (bodyParam(o); as bp) {
+          <h3>Request body sample</h3>
+          <pre>{{ swaggerExample(bp.schema) | json }}</pre>
+        }
+
+        <h3>Responses</h3>
+        @for (r of o.responses | keyvalue; track r.key) {
+          <details [open]="r.key === '200'">
+            <summary><span class="code" [class.ok]="r.key.startsWith('2')">{{ r.key }}</span> {{ $any(r.value).description }}</summary>
+            @if (responseExample(o, r.key); as ex) { <pre>{{ ex | json }}</pre> }
+          </details>
+        }
+      </div>
+
+      <div class="console">
+        <div class="tabs">
+          <button [class.on]="tab[k(o)] === 'try'" (click)="tab[k(o)] = 'try'">Try it</button>
+          <button [class.on]="tab[k(o)] === 'curl'" (click)="tab[k(o)] = 'curl'">cURL</button>
+        </div>
+        @if (tab[k(o)] === 'try') {
+          @if (isSimulated(o)) { <div class="note">Simulated. SWAPI is read-only, so this returns a sample response and changes nothing.</div> }
+          @for (p of fieldParams(o); track p.name) {
+            <label>{{ p.name }}@if (p.required) {<span class="req">*</span>}
+              <input [(ngModel)]="tries[k(o)].values[p.name]" [placeholder]="p.description || ''" (keyup.enter)="send(o)" />
+            </label>
+          }
+          @if (bodyParam(o)) {
+            <div class="bodyhead"><span>Request body <small>application/json</small></span><button class="ghost" (click)="resetBody(o)">Reset sample</button></div>
+            <textarea class="body" rows="12" [(ngModel)]="tries[k(o)].body" spellcheck="false"></textarea>
+          }
+          <button class="send" (click)="send(o)" [disabled]="tries[k(o)].loading">
+            {{ tries[k(o)].loading ? 'Sending…' : 'Send request' }}
+          </button>
+          @if (tries[k(o)].error) { <div class="alert">{{ tries[k(o)].error }}</div> }
+          @if (tries[k(o)].status) {
+            <div class="meta">
+              <span class="code" [class.ok]="tries[k(o)].status! < 300">{{ tries[k(o)].status }}</span>
+              <span>{{ tries[k(o)].ms }} ms</span>
+              @if (tries[k(o)].simulated) { <span class="sim">simulated</span> }
+              <button class="ghost" (click)="copy(tries[k(o)].response || '')">Copy</button>
+            </div>
+            <pre class="out">{{ tries[k(o)].response }}</pre>
+          }
+        } @else {
+          <pre class="out">{{ curl(o) }}</pre>
+          <button class="ghost" (click)="copy(curl(o))">Copy cURL</button>
+        }
+      </div>
+    </div>
+  </section>
+}

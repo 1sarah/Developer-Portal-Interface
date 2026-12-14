@@ -1,0 +1,33 @@
+@if (auth.user()) {
+<div class="shell" [class.dark]="dark()">
+  <header class="top">
+    <button class="burger" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">☰</button>
+    <a class="brand" routerLink="/api-reference"><span class="logo">✦</span> SWAPI <span>Developer Portal</span></a>
+    <span class="grow"></span>
+    <a class="ext" href="https://swapi.py4e.com" target="_blank" rel="noopener">swapi.py4e.com ↗</a>
+    <span class="who">{{ auth.user() }}</span>
+    <button class="theme" (click)="logout()">Sign out</button>
+    <button class="theme" (click)="toggleDark()">{{ dark() ? '☀' : '☾' }}</button>
+  </header>
+  <aside [class.open]="menuOpen()" (click)="menuOpen.set(false)">
+    <input class="search" placeholder="Search endpoints…" [ngModel]="q()" (ngModelChange)="q.set($event)" (click)="$event.stopPropagation()" />
+    <div class="group">Getting Started</div>
+    <a routerLink="/api-reference" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+    <a routerLink="/request-headers" routerLinkActive="active">Request Headers</a>
+    <div class="group">API Reference</div>
+    @for (g of nav(); track g.label) {
+      <button class="sub" (click)="toggle(g.label); $event.stopPropagation()" [attr.aria-expanded]="isOpen(g.label)">
+        <span class="chev" [class.open]="isOpen(g.label)">▸</span>{{ g.label }}<span class="count">{{ g.items.length }}</span>
+      </button>
+      @if (isOpen(g.label)) {
+        @for (i of g.items; track i.key) {
+          <a class="item" [routerLink]="'/api-reference/' + i.route" routerLinkActive="active"><span class="m" [class]="'m ' + (cfg[i.key].method || 'get')">{{ (cfg[i.key].method || 'get') | uppercase }}</span>{{ cfg[i.key].title }}</a>
+        }
+      }
+    }
+  </aside>
+  <main><router-outlet /></main>
+</div>
+} @else {
+  <router-outlet />
+}

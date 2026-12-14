@@ -1,0 +1,36 @@
+<div class="page">
+  <div class="card">
+    <div class="brand">✦ SWAPI <span>Developer Portal</span></div>
+
+    @if (step() === 'password') {
+      <h1>Sign in</h1>
+      <p class="muted">Use your developer account to open the API reference.</p>
+      <form (ngSubmit)="submitPassword()">
+        <label>Username <input name="u" [(ngModel)]="username" autocomplete="username" autofocus /></label>
+        <label>Password <input name="p" type="password" [(ngModel)]="password" autocomplete="current-password" /></label>
+        @if (error()) { <div class="alert">{{ error() }}</div> }
+        <button class="primary" [disabled]="busy()">{{ busy() ? 'Checking…' : 'Continue' }}</button>
+      </form>
+      <div class="demo">Demo account: <code>{{ demo.username }}</code> / <code>{{ demo.password }}</code></div>
+    } @else {
+      <h1>Two-step verification</h1>
+      <p class="muted">We sent a 6-digit code to your authenticator app. Enter it below.</p>
+      <div class="otp" (paste)="onPaste($event)">
+        @for (d of digits; track $index) {
+          <input #box inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+                 (input)="onDigit($index, $event)" (keydown)="onKey($index, $event)" />
+        }
+      </div>
+      @if (error()) { <div class="alert">{{ error() }}</div> }
+      <button class="primary" (click)="submitCode()">Verify</button>
+      <div class="row">
+        <button class="link" (click)="back()">← Back</button>
+        <button class="link" (click)="send()" [disabled]="resendIn() > 0">
+          {{ resendIn() > 0 ? 'Resend in ' + resendIn() + 's' : 'Resend code' }}
+        </button>
+      </div>
+      <div class="demo">Demo mode. Your code is <code class="big">{{ sentCode() }}</code></div>
+    }
+  </div>
+  <p class="foot">Demo login only. It runs entirely in the browser and is not real security.</p>
+</div>
