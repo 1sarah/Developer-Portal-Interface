@@ -1,6 +1,6 @@
 # SWAPI Developer Portal
 
-An Angular API reference for the [Star Wars API](https://swapi.dev), built on the same pattern as Vuka portal:
+An Angular API reference for the [Star Wars API]:
 
 - `src/app/features/api-reference/api-configs.ts`: the `API_CONFIGS` map (title, breadcrumbs, `swaggerUrl`, `filterPath`) and the sidebar `NAV`.
 - `api-reference.routes.ts`: one route per endpoint, all pointing at the shared component and passing `data: { configKey }`.
